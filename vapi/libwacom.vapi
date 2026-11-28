@@ -6,7 +6,8 @@ namespace Wacom {
 		INVALID_PATH,
 		INVALID_DB,
 		BAD_ACCESS,
-		UNKNOWN_MODEL
+		UNKNOWN_MODEL,
+		BUG_CALLER
 	}
 
 	[CCode (cheader_filename = "libwacom/libwacom.h", cprefix = "WBUSTYPE_", has_type_id = false)]
@@ -55,6 +56,15 @@ namespace Wacom {
 		3D
 	}
 
+	[CCode (cheader_filename = "libwacom/libwacom.h", cprefix = "WACOM_MODE_", has_type_id = false)]
+	public enum ModeSwitch {
+		SWITCH_NEXT,
+		SWITCH_0,
+		SWITCH_1,
+		SWITCH_2,
+		SWITCH_3
+	}
+
 	[Flags]
 	[CCode (cheader_filename = "libwacom/libwacom.h", cprefix = "WACOM_BUTTON_", has_type_id = false)]
 	public enum ButtonFlags {
@@ -68,10 +78,13 @@ namespace Wacom {
 		TOUCHSTRIP_MODESWITCH,
 		TOUCHSTRIP2_MODESWITCH,
 		OLED,
+		DIAL_MODESWITCH,
+		DIAL2_MODESWITCH,
 		MODESWITCH,
 		DIRECTION,
 		RINGS_MODESWITCH,
-		TOUCHSTRIPS_MODESWITCH
+		TOUCHSTRIPS_MODESWITCH,
+		DIALS_MODESWITCH
 	}
 
 	[Flags]
@@ -105,7 +118,21 @@ namespace Wacom {
 		RING,
 		RING2,
 		TOUCHSTRIP,
-		TOUCHSTRIP2
+		TOUCHSTRIP2,
+		DIAL,
+		DIAL2
+	}
+
+	[Compact]
+	[CCode (cheader_filename = "libwacom/libwacom.h", cprefix = "libwacom_builder_", free_function = "libwacom_builder_destroy")]
+	public class Builder {
+		[CCode (cname = "libwacom_builder_new")]
+		public Builder ();
+		public void set_bustype (Wacom.BusType bustype);
+		public void set_usbid (int vendor_id, int product_id);
+		public void set_device_name (string name);
+		public void set_match_name (string name);
+		public void set_uniq (string uniq);
 	}
 
 	[Compact]
@@ -118,8 +145,8 @@ namespace Wacom {
 		public int get_vendor_id ();
 		public int get_product_id ();
 		public unowned string get_match ();
-		[CCode (array_null_terminated = true, array_length = false)]
-		public (unowned Wacom.Match)[] get_matches ();
+		[CCode (cname = "libwacom_get_matches", array_null_terminated = true, array_length = false)]
+		public unowned Wacom.Match[] get_matches ();
 		public unowned Wacom.Match? get_paired_device ();
 		public int get_width ();
 		public int get_height ();
@@ -136,14 +163,20 @@ namespace Wacom {
 		[CCode (cname = "libwacom_has_touch")]
 		private int _has_touch ();
 		public int get_num_buttons ();
+
+		[CCode (cname = "libwacom_get_supported_styli")]
+		[Version (deprecated = true, deprecated_since = "2.14", replacement = "get_styli()")]
 		public unowned int[] get_supported_styli ();
+
 		[CCode (cname = "_vala_libwacom_has_ring")]
+		[Version (deprecated = true, deprecated_since = "2.12", replacement = "get_num_rings()")]
 		public bool has_ring () {
 			return _has_ring () != 0;
 		}
 		[CCode (cname = "libwacom_has_ring")]
 		private int _has_ring ();
 		[CCode (cname = "_vala_libwacom_has_ring2")]
+		[Version (deprecated = true, deprecated_since = "2.12", replacement = "get_num_rings()")]
 		public bool has_ring2 () {
 			return _has_ring2 () != 0;
 		}
@@ -159,7 +192,7 @@ namespace Wacom {
 		public int get_ring2_num_modes ();
 		public int get_num_strips ();
 		public int get_strips_num_modes ();
-		public Wacom.StatusLEDs[] get_status_leds ();
+		public unowned Wacom.StatusLEDs[] get_status_leds ();
 		public int get_button_led_group (char button);
 		[CCode (cname = "_vala_libwacom_is_reversible")]
 		public bool is_reversible () {
@@ -173,6 +206,32 @@ namespace Wacom {
 		public int get_button_evdev_code (char button);
 		[CCode (cname = "libwacom_print_device_description", instance_pos = 1)]
 		public void print_description (int fd);
+
+		[CCode (cname = "libwacom_get_button_modeswitch_mode")]
+		[Version (since = "2.15")]
+		public Wacom.ModeSwitch get_button_modeswitch_mode (char button);
+
+		[CCode (cname = "libwacom_get_num_dials")]
+		public int get_num_dials ();
+
+		[CCode (cname = "libwacom_get_model_name")]
+		public unowned string get_model_name ();
+
+		[CCode (cname = "libwacom_get_dial_num_modes")]
+		public int get_dial_num_modes ();
+
+		[CCode (cname = "libwacom_get_dial2_num_modes")]
+		public int get_dial2_num_modes ();
+
+		[CCode (cname = "libwacom_get_num_keys")]
+		public int get_num_keys ();
+
+		[CCode (cname = "libwacom_get_styli")]
+		public unowned Wacom.Stylus[] get_styli ();
+
+		[CCode (cname = "libwacom_get_num_rings")]
+		[Version (since = "2.12")]
+		public int get_num_rings ();
 	}
 
 	[Compact]
@@ -183,6 +242,7 @@ namespace Wacom {
 		public uint32 get_product_id ();
 		public uint32 get_vendor_id ();
 		public unowned string get_match_string ();
+		public unowned string get_uniq ();
 	}
 
 	[Compact]
@@ -223,6 +283,24 @@ namespace Wacom {
 		public Wacom.StylusType get_type ();
 		[CCode (cname = "libwacom_print_stylus_description", instance_pos = 1)]
 		public void print_description (int fd);
+
+		[CCode (cname = "libwacom_stylus_get_vendor_id")]
+		public int get_vendor_id ();
+
+		[CCode (cname = "libwacom_stylus_get_paired_styli")]
+		public unowned Wacom.Stylus[] get_paired_styli ();
+
+		[CCode (cname = "libwacom_stylus_get_eraser_type")]
+		public Wacom.StylusType get_eraser_type ();
+
+		[CCode (cname = "libwacom_stylus_is_generic")]
+		private int _is_generic ();
+
+		[CCode (cname = "_vala_libwacom_stylus_is_generic")]
+		public bool is_generic () {
+			return _is_generic () != 0;
+		}
+
 	}
 
 	[Compact]
@@ -238,9 +316,17 @@ namespace Wacom {
 	public class DeviceDatabase {
 		public DeviceDatabase ();
 		public DeviceDatabase.for_path (string datadir);
+
+		[CCode (cname ="libwacom_new_from_builder")]
+		public Wacom.Device? get_device_from_builder (Wacom.Builder builder, Wacom.FallbackFlags fallback = Wacom.FallbackFlags.NONE, Wacom.Error? error = null);
+
 		[CCode (cname ="libwacom_new_from_path")]
 		public Wacom.Device? get_device_from_path (string path, Wacom.FallbackFlags fallback = Wacom.FallbackFlags.NONE, Wacom.Error? error = null);
+		
+		[CCode (cname ="libwacom_new_from_usbid")]
 		public Wacom.Device? get_device_from_usbid (int vendor_id, int product_id, Wacom.Error? error = null);
+		
+		[CCode (cname ="libwacom_new_from_name")]
 		public Wacom.Device? get_device_from_name (string name, Wacom.Error? error = null);
 		[CCode (cname = "libwacom_list_devices_from_database", array_null_terminated = true, array_length = false)]
 		public (unowned Wacom.Device)[] list_devices (Wacom.Error? error = null);
