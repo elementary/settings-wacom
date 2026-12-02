@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-03-02 16:57+0000\n"
-"PO-Revision-Date: 2026-12-01 19:06+0000\n"
+"PO-Revision-Date: 2026-12-03 14:04+0000\n"
 "Last-Translator: Davit Yedigaryan <davit.yedigaryan.1993@gmail.com>\n"
 "Language-Team: Armenian <https://l10n.elementaryos.org/projects/settings/"
 "plug-wacom-extra/hy/>\n"
@@ -46,7 +46,7 @@ msgstr "Թարմացված թարգմանություններ"
 
 #: data/wacom.metainfo.xml.in:58
 msgid "A Big Redesign!"
-msgstr "Մեծ վերաձևավորում"
+msgstr "Մեծ վերաձևավորում!"
 
 #: data/wacom.metainfo.xml.in:60
 msgid "See all settings in a single page"
@@ -62,4 +62,4 @@ msgstr "Փոքր թարմացումներ՝"
 
 #: data/wacom.metainfo.xml.in:78
 msgid "Initial Release!"
-msgstr "Առաջին թողարկում"
+msgstr "Առաջին թողարկում!"
