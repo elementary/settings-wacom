@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 16:57+0000\n"
+"POT-Creation-Date: 2026-12-08 21:21+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,35 +29,37 @@ msgstr ""
 msgid "elementary, Inc."
 msgstr ""
 
-#: data/wacom.metainfo.xml.in:36 data/wacom.metainfo.xml.in:46
+#: data/wacom.metainfo.xml.in:36 data/wacom.metainfo.xml.in:45
+#: data/wacom.metainfo.xml.in:55
 msgid "Updates:"
 msgstr ""
 
-#: data/wacom.metainfo.xml.in:38
-msgid "Rename as Pen & Drawing"
-msgstr ""
-
-#: data/wacom.metainfo.xml.in:39 data/wacom.metainfo.xml.in:48
-#: data/wacom.metainfo.xml.in:62 data/wacom.metainfo.xml.in:71
+#: data/wacom.metainfo.xml.in:38 data/wacom.metainfo.xml.in:48
+#: data/wacom.metainfo.xml.in:57 data/wacom.metainfo.xml.in:71
+#: data/wacom.metainfo.xml.in:80
 msgid "Updated translations"
 msgstr ""
 
-#: data/wacom.metainfo.xml.in:58
+#: data/wacom.metainfo.xml.in:47
+msgid "Rename as Pen & Drawing"
+msgstr ""
+
+#: data/wacom.metainfo.xml.in:67
 msgid "A Big Redesign!"
 msgstr ""
 
-#: data/wacom.metainfo.xml.in:60
+#: data/wacom.metainfo.xml.in:69
 msgid "See all settings in a single page"
 msgstr ""
 
-#: data/wacom.metainfo.xml.in:61
+#: data/wacom.metainfo.xml.in:70
 msgid "Show pen names"
 msgstr ""
 
-#: data/wacom.metainfo.xml.in:69
+#: data/wacom.metainfo.xml.in:78
 msgid "Minor updates:"
 msgstr ""
 
-#: data/wacom.metainfo.xml.in:78
+#: data/wacom.metainfo.xml.in:87
 msgid "Initial Release!"
 msgstr ""
