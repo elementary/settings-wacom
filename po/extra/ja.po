@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extra\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-02 16:57+0000\n"
+"POT-Creation-Date: 2026-12-08 21:21+0000\n"
 "PO-Revision-Date: 2026-03-09 13:55+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://l10n.elementaryos.org/projects/settings/"
@@ -31,36 +31,38 @@ msgstr "ワコム社製のタブレットを設定します"
 msgid "elementary, Inc."
 msgstr "elementary, Inc."
 
-#: data/wacom.metainfo.xml.in:36 data/wacom.metainfo.xml.in:46
+#: data/wacom.metainfo.xml.in:36 data/wacom.metainfo.xml.in:45
+#: data/wacom.metainfo.xml.in:55
 msgid "Updates:"
 msgstr "アップデート:"
 
-#: data/wacom.metainfo.xml.in:38
-msgid "Rename as Pen & Drawing"
-msgstr "“ペンとタブレット”に名称変更"
-
-#: data/wacom.metainfo.xml.in:39 data/wacom.metainfo.xml.in:48
-#: data/wacom.metainfo.xml.in:62 data/wacom.metainfo.xml.in:71
+#: data/wacom.metainfo.xml.in:38 data/wacom.metainfo.xml.in:48
+#: data/wacom.metainfo.xml.in:57 data/wacom.metainfo.xml.in:71
+#: data/wacom.metainfo.xml.in:80
 msgid "Updated translations"
 msgstr "翻訳の更新"
 
-#: data/wacom.metainfo.xml.in:58
+#: data/wacom.metainfo.xml.in:47
+msgid "Rename as Pen & Drawing"
+msgstr "“ペンとタブレット”に名称変更"
+
+#: data/wacom.metainfo.xml.in:67
 msgid "A Big Redesign!"
 msgstr "大幅なデザイン変更!"
 
-#: data/wacom.metainfo.xml.in:60
+#: data/wacom.metainfo.xml.in:69
 msgid "See all settings in a single page"
 msgstr "すべての設定項目をひとつのページで確認できるように変更"
 
-#: data/wacom.metainfo.xml.in:61
+#: data/wacom.metainfo.xml.in:70
 msgid "Show pen names"
 msgstr "ペンの名前を表示する機能を追加"
 
-#: data/wacom.metainfo.xml.in:69
+#: data/wacom.metainfo.xml.in:78
 msgid "Minor updates:"
 msgstr "マイナーアップデート:"
 
-#: data/wacom.metainfo.xml.in:78
+#: data/wacom.metainfo.xml.in:87
 msgid "Initial Release!"
 msgstr "初リリース!"
 
