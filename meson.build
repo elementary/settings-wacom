@@ -1,7 +1,7 @@
 project(
     'wacom',
     'vala', 'c',
-    version: '8.0.2'
+    version: '9.0.0'
 )
 
 vapi_dir = join_paths(meson.current_source_dir(), 'vapi')
