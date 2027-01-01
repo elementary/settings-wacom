@@ -2,7 +2,7 @@ Source: io.elementary.settings.wacom
 Section: x11
 Priority: optional
 Maintainer: elementary <builds@elementary.io>
-Build-Depends: debhelper (>= 10.5.1),
+Build-Depends: debhelper-compat (= 13),
                gettext,
                libgranite-7-dev,
                libgudev-1.0-dev,
